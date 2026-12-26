@@ -4,11 +4,12 @@ form.addEventListener('submit',event=>{
  event.preventDefault();
  if(!form.reportValidity())return;
  const values=new FormData(form);
- const output=['NEED A STEVE? — Request summary','', 'First name: '+values.get('name').trim(),'Topic: '+values.get('category'),'','Description:',values.get('details').trim(),'','Prepared locally. This request has NOT been sent.'].join('\n');
+ const output=['First name: '+values.get('name').trim(),'Topic: '+values.get('category'),'','Description:',values.get('details').trim()].join('\n');
  document.getElementById('summary-text').value=output;
  document.getElementById('summary').hidden=false;
- document.getElementById('done').textContent='Your summary is ready. Nothing has been sent.';
- document.getElementById('summary-text').focus();
+ document.getElementById('done').textContent='Your email app should open. Please review and send your message; it has not been sent yet.';
+ const subject='Need a Steve? — '+values.get('category');
+ window.location.href='mailto:Styleknight72@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(output);
 });
 document.getElementById('download').addEventListener('click',()=>{
  const text=document.getElementById('summary-text').value;
