@@ -2,13 +2,14 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Contact form draft</title></head><body>
 <h1>Contact form draft — testing</h1>
 <p>This test form uses the deployed Google Apps Script endpoint. This file is a draft, not the live website.</p>
-<form action="https://script.google.com/macros/s/AKfycbzn4J_X9wEwqH-H4XNlji08fXMPyNsjbcwue-Ba8D7MQQqV53IMYh5sosZELplA-kJ7/exec" method="post">
+<form id="request-form" action="https://script.google.com/macros/s/AKfycbzn4J_X9wEwqH-H4XNlji08fXMPyNsjbcwue-Ba8D7MQQqV53IMYh5sosZELplA-kJ7/exec" method="post">
 <label>Name <input name="name" autocomplete="name" required maxlength="100"></label><br>
-<label>Email <input name="email" type="email" autocomplete="email" required maxlength="254"></label><br>
-<label>Phone <input name="phone" type="tel" autocomplete="tel" required maxlength="40"></label><br>
+<p>Provide an email address, a phone number, or both so Steve can contact you.</p>
+<label>Email (optional if you provide a phone number) <input name="email" type="email" autocomplete="email" maxlength="254"></label><br>
+<label>Phone (optional if you provide an email) <input name="phone" type="tel" autocomplete="tel" maxlength="40"></label><br>
 <label>What kind of help? <select name="category" required><option value="">Select a topic</option><option>Technology &amp; connectivity</option><option>AI &amp; digital confidence</option><option>Everyday assistance</option><option>Projects &amp; problem-solving</option><option>Something else / not sure</option></select></label><br>
 <label>Message <textarea name="details" required maxlength="1500"></textarea></label><br>
 <div hidden><label>Leave this blank <input name="website" tabindex="-1" autocomplete="off"></label></div>
 <p>Please don't include passwords, payment details, or sensitive personal information. Submitting a request does not book a service. Your details will be processed by Google to deliver your request.</p>
 <button type="submit">Send request</button><p>If this form is unavailable, email <a href="mailto:Styleknight72@gmail.com">Styleknight72@gmail.com</a>.</p>
-</form></body></html>
+</form><script>(function(){const f=document.getElementById('request-form'),e=f.elements.email,p=f.elements.phone;function clear(){e.setCustomValidity('')}e.addEventListener('input',clear);p.addEventListener('input',clear);f.addEventListener('submit',function(event){clear();if(!e.value.trim()&&!p.value.trim()){event.preventDefault();e.setCustomValidity('Please provide an email address, a phone number, or both.');e.reportValidity()}})}());</script></body></html>
